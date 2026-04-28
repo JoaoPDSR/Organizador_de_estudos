@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <h4><i class="fas fa-calendar-alt"></i> Período Atual</h4>
+                {% if periodo %}
+                    <p class="mb-0">{{ periodo[0] }} - {{ periodo[1] }}</p>
+                {% else %}
+                    <p class="mb-0">Nenhum período cadastrado</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5><i class="fas fa-graduation-cap"></i> Meus Cursos</h5>
+            </div>
+            <div class="card-body">
+                {% if cursos %}
+                    <div class="list-group">
+                        {% for curso in cursos %}
+                            <div class="list-group-item">
+                                <h6 class="mb-1">{{ curso[1] }}</h6>
+                                <small class="text-muted">
+                                    <i class="fas fa-building"></i> {{ curso[2] }} | 
+                                    <i class="fas fa-clock"></i> {{ curso[3] }}
+                                </small>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted">Nenhum curso cadastrado ainda.</p>
+                    <a href="{{ url_for('adicionar_curso') }}" class="btn btn-sm btn-primary">
+                        <i class="fas fa-plus"></i> Adicionar Curso
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5><i class="fas fa-tasks"></i> Minhas Matérias</h5>
+            </div>
+            <div class="card-body">
+                {% if materias %}
+                    <div class="list-group">
+                        {% for materia in materias %}
+                            <div class="list-group-item {% if materia[4] == 'concluida' %}status-concluida{% endif %}">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">{{ materia[1] }}</h6>
+                                        <small class="text-muted">
+                                            <i class="fas fa-graduation-cap"></i> {{ materia[2] }} | 
+                                            <i class="fas fa-hourglass-half"></i> {{ materia[3] }}
+                                        </small>
+                                        <br>
+                                        <small class="badge {% if materia[4] == 'concluida' %}bg-success{% else %}bg-warning{% endif %}">
+                                            {{ materia[4] }}
+                                        </small>
+                                    </div>
+                                    {% if materia[4] != 'concluida' %}
+                                        <div>
+                                            <a href="{{ url_for('concluir_materia', materia_id=materia[0]) }}" 
+                                               class="btn btn-sm btn-success" title="Concluir">
+                                                <i class="fas fa-check"></i>
+                                            </a>
+                                            <a href="{{ url_for('excluir_materia', materia_id=materia[0]) }}" 
+                                               class="btn btn-sm btn-danger" title="Excluir"
+                                               onclick="return confirm('Tem certeza que deseja excluir esta matéria?')">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted">Nenhuma matéria cadastrada ainda.</p>
+                    <a href="{{ url_for('adicionar_materia') }}" class="btn btn-sm btn-success">
+                        <i class="fas fa-plus"></i> Adicionar Matéria
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-secondary text-white">
+                <h5><i class="fas fa-chart-pie"></i> Estatísticas</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-4">
+                        <h3>{{ cursos|length }}</h3>
+                        <p>Cursos</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h3>{{ materias|length }}</h3>
+                        <p>Matérias Total</p>
+                    </div>
+                    <div class="col-md-4">
+                        {% set concluidas = materias|selectattr("4", "equalto", "concluida")|list %}
+                        <h3>{{ concluidas|length }}</h3>
+                        <p>Matérias Concluídas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    [data-bs-theme="dark"] .bg-primary,
+    [data-bs-theme="dark"] .bg-success,
+    [data-bs-theme="dark"] .bg-secondary {
+        --bs-bg-opacity: 0.8;
+    }
+    
+    [data-bs-theme="dark"] .list-group-item {
+        background-color: #2d2d2d;
+        border-color: #404040;
+    }
+    
+    [data-bs-theme="dark"] .list-group-item:hover {
+        background-color: #3d3d3d;
+    }
+    
+    .card {
+        transition: all 0.3s ease;
+    }
+</style>
+{% endblock %}

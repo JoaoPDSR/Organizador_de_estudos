@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h4><i class="fas fa-edit"></i> Editar Período</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="periodo" class="form-label">Período Atual</label>
+                        <select class="form-control" id="periodo" name="periodo">
+                            <option value="1º Período" {% if periodo and periodo[0] == '1º Período' %}selected{% endif %}>1º Período</option>
+                            <option value="2º Período" {% if periodo and periodo[0] == '2º Período' %}selected{% endif %}>2º Período</option>
+                            <option value="3º Período" {% if periodo and periodo[0] == '3º Período' %}selected{% endif %}>3º Período</option>
+                            <option value="4º Período" {% if periodo and periodo[0] == '4º Período' %}selected{% endif %}>4º Período</option>
+                            <option value="5º Período" {% if periodo and periodo[0] == '5º Período' %}selected{% endif %}>5º Período</option>
+                            <option value="6º Período" {% if periodo and periodo[0] == '6º Período' %}selected{% endif %}>6º Período</option>
+                            <option value="7º Período" {% if periodo and periodo[0] == '7º Período' %}selected{% endif %}>7º Período</option>
+                            <option value="8º Período" {% if periodo and periodo[0] == '8º Período' %}selected{% endif %}>8º Período</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="ano" class="form-label">Ano Letivo</label>
+                        <input type="text" class="form-control" id="ano" name="ano" 
+                               value="{{ periodo[1] if periodo else '' }}" placeholder="Ex: 2024">
+                    </div>
+                    <button type="submit" class="btn btn-info">
+                        <i class="fas fa-save"></i> Atualizar Período
+                    </button>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Cancelar</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

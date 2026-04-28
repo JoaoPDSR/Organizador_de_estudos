@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 text-center">
+        <div class="card">
+            <div class="card-body">
+                <h1 class="display-4 mb-4">Organizador de Estudos</h1>
+                <p class="lead">Gerencie seus cursos, matérias e acompanhe seu progresso acadêmico de forma organizada!</p>
+                <hr class="my-4">
+                <p>Com esta ferramenta você pode:</p>
+                <div class="row mt-4">
+                    <div class="col-md-4">
+                        <i class="fas fa-book fa-3x text-primary mb-3"></i>
+                        <h5>Cadastrar Cursos</h5>
+                        <p>Adicione os cursos que você está cursando</p>
+                    </div>
+                    <div class="col-md-4">
+                        <i class="fas fa-tasks fa-3x text-success mb-3"></i>
+                        <h5>Gerenciar Matérias</h5>
+                        <p>Organize suas matérias e acompanhe o progresso</p>
+                    </div>
+                    <div class="col-md-4">
+                        <i class="fas fa-calendar-alt fa-3x text-info mb-3"></i>
+                        <h5>Acompanhar Período</h5>
+                        <p>Mantenha o controle do seu período atual</p>
+                    </div>
+                </div>
+                <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg mt-3">
+                    <i class="fas fa-chart-line"></i> Ir para Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
